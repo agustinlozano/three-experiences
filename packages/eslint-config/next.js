@@ -46,6 +46,9 @@ export const nextJsConfig = [
       // React scope no longer necessary with new JSX transform.
       "react/react-in-jsx-scope": "off",
       "react/prop-types": "off",
+      // Three.js / R3F uses custom JSX properties (args, attach, etc.) that
+      // are not standard HTML attributes.
+      "react/no-unknown-property": "off",
     },
   },
 ]
