@@ -10,7 +10,7 @@ import { LoadingScreen } from "@/components/LoadingScreen"
 
 const Experience = dynamic(
   () => import("@/components/scene/Experience").then((m) => m.Experience),
-  { ssr: false },
+  { ssr: false }
 )
 
 export function SceneLayout() {
