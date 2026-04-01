@@ -56,9 +56,11 @@ export const useSceneStore = create<SceneStore>((set) => ({
   qualityTier: "high",
   reducedMotion: detectReducedMotion(),
 
-  setScrollProgress: (progress) => set({ scrollProgress: progress, timelineProgress: progress }),
+  setScrollProgress: (progress) =>
+    set({ scrollProgress: progress, timelineProgress: progress }),
 
-  setActiveSection: (section) => set({ activeSection: section, sectionIndex: section }),
+  setActiveSection: (section) =>
+    set({ activeSection: section, sectionIndex: section }),
 
   setMousePosition: (x, y) => set({ mousePosition: { x, y } }),
 
