@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "react-three-fiber": {
+      "source": "vercel-labs/json-render",
+      "sourceType": "github",
+      "computedHash": "be180952fa9739dda4d20c41706c8042aaddb1a13e9329fa1b3d96fd6c09b465"
+    },
+    "turborepo": {
+      "source": "vercel/turborepo",
+      "sourceType": "github",
+      "computedHash": "560cc0a7f030e766c72bca5a7eccde64b954765eb4d82051fa805378d00f0254"
+    }
+  }
+}
