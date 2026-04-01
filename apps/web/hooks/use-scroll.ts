@@ -10,7 +10,9 @@ gsap.registerPlugin(ScrollTrigger)
 // Total number of sections (matches scroll driver sections)
 const TOTAL_SECTIONS = 5
 
-export function useScroll(scrollDriverRef: React.RefObject<HTMLDivElement | null>) {
+export function useScroll(
+  scrollDriverRef: React.RefObject<HTMLDivElement | null>
+) {
   const setScrollProgress = useSceneStore((s) => s.setScrollProgress)
   const setActiveSection = useSceneStore((s) => s.setActiveSection)
   const stRef = useRef<ScrollTrigger | null>(null)
@@ -25,8 +27,15 @@ export function useScroll(scrollDriverRef: React.RefObject<HTMLDivElement | null
       end: "bottom bottom",
       onUpdate: (self) => {
         const progress = self.progress
+        const sectionFloat = progress * TOTAL_SECTIONS
+        const sectionIndex = Math.min(
+          Math.floor(sectionFloat),
+          TOTAL_SECTIONS - 1
+        )
+        const sectionProgress = sectionFloat - Math.floor(sectionFloat)
         setScrollProgress(progress)
-        setActiveSection(Math.min(Math.floor(progress * TOTAL_SECTIONS), TOTAL_SECTIONS - 1))
+        setActiveSection(sectionIndex)
+        useSceneStore.setState({ sectionProgress })
       },
     })
 
