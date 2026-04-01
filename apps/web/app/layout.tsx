@@ -25,7 +25,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", fontMono.variable, "font-sans", fontSans.variable)}
     >
-      <body>
+      <body className="bg-[#050508] overflow-x-hidden">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
